@@ -1,0 +1,1058 @@
+{
+ "no_token": 65535,
+ "scenes": [
+  {
+   "id": "scene0011_00",
+   "type": "Kitchen",
+   "points": 107059,
+   "extent": [
+    6.246,
+    8.468,
+    2.447
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 642356,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 963536,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1284716,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1391776,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1498836,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1712956,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1927076,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 2141196,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2355316,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2569436,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 26,
+   "tokens": {
+    "ptv3": 164773,
+    "atom10": 2374,
+    "atom20": 1098,
+    "atom50": 533,
+    "volt": 10242,
+    "fps": 2374
+   },
+   "wall_floor_share": {
+    "atom10": 0.25,
+    "atom20": 0.225,
+    "atom50": 0.177,
+    "volt": 0.518,
+    "fps": 0.525,
+    "ptv3": 0.504
+   },
+   "walkthrough": {
+    "layout": {
+     "surprise": {
+      "offset": 0,
+      "dtype": "uint8"
+     },
+     "prediction_change": {
+      "offset": 107060,
+      "dtype": "uint8"
+     },
+     "normal_variation": {
+      "offset": 214120,
+      "dtype": "uint8"
+     },
+     "predicted_color": {
+      "offset": 321180,
+      "dtype": "uint8"
+     },
+     "ball_hidden": {
+      "offset": 642360,
+      "dtype": "uint8"
+     },
+     "ball_passes": {
+      "offset": 749420,
+      "dtype": "uint8"
+     },
+     "mae_masked": {
+      "offset": 856480,
+      "dtype": "uint8"
+     },
+     "feature_color": {
+      "offset": 963540,
+      "dtype": "uint8"
+     },
+     "prediction": {
+      "offset": 1284720,
+      "dtype": "uint8"
+     },
+     "cube_position": {
+      "offset": 1391780,
+      "dtype": "uint16"
+     },
+     "cube_color": {
+      "offset": 1471756,
+      "dtype": "uint8"
+     },
+     "mask_token_position": {
+      "offset": 1511744,
+      "dtype": "uint16"
+     },
+     "merge0": {
+      "offset": 1512952,
+      "dtype": "uint32"
+     },
+     "merge1": {
+      "offset": 1941188,
+      "dtype": "uint32"
+     },
+     "merge2": {
+      "offset": 2369424,
+      "dtype": "uint32"
+     },
+     "merge3": {
+      "offset": 2797660,
+      "dtype": "uint32"
+     },
+     "merge4": {
+      "offset": 3225896,
+      "dtype": "uint32"
+     },
+     "merge5": {
+      "offset": 3654132,
+      "dtype": "uint32"
+     }
+    },
+    "merge_counts": [
+     97895,
+     48688,
+     5883,
+     4948,
+     3242,
+     2338
+    ],
+    "ball_passes": 8,
+    "cubes": 13329,
+    "cube_edge": 0.0547,
+    "mask_tokens": 201
+   }
+  },
+  {
+   "id": "scene0647_00",
+   "type": "Living room / Lounge",
+   "points": 102045,
+   "extent": [
+    4.952,
+    7.386,
+    2.376
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 612272,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 918408,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1224544,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1326592,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1428640,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1632732,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1836824,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 2040916,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2245008,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2449100,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 12,
+   "tokens": {
+    "ptv3": 133418,
+    "atom10": 1623,
+    "atom20": 731,
+    "atom50": 320,
+    "volt": 8724,
+    "fps": 1623
+   },
+   "wall_floor_share": {
+    "atom10": 0.606,
+    "atom20": 0.578,
+    "atom50": 0.578,
+    "volt": 0.706,
+    "fps": 0.718,
+    "ptv3": 0.707
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "scene0389_00",
+   "type": "Bedroom / Hotel",
+   "points": 100699,
+   "extent": [
+    4.476,
+    6.379,
+    2.483
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 604196,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 906296,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1208396,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1309096,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1409796,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1611196,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1812596,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 2013996,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2215396,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2416796,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 13,
+   "tokens": {
+    "ptv3": 138950,
+    "atom10": 1723,
+    "atom20": 787,
+    "atom50": 390,
+    "volt": 8509,
+    "fps": 1723
+   },
+   "wall_floor_share": {
+    "atom10": 0.445,
+    "atom20": 0.405,
+    "atom50": 0.365,
+    "volt": 0.631,
+    "fps": 0.65,
+    "ptv3": 0.636
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "scene0663_00",
+   "type": "Office",
+   "points": 95468,
+   "extent": [
+    3.002,
+    5.192,
+    2.444
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 572808,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 859212,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1145616,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1241084,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1336552,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1527488,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1718424,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1909360,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2100296,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2291232,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 13,
+   "tokens": {
+    "ptv3": 129506,
+    "atom10": 1866,
+    "atom20": 902,
+    "atom50": 397,
+    "volt": 8102,
+    "fps": 1866
+   },
+   "wall_floor_share": {
+    "atom10": 0.419,
+    "atom20": 0.432,
+    "atom50": 0.404,
+    "volt": 0.64,
+    "fps": 0.664,
+    "ptv3": 0.615
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "scene0095_00",
+   "type": "Conference Room",
+   "points": 97215,
+   "extent": [
+    4.194,
+    8.115,
+    2.289
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 583292,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 874940,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1166588,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1263804,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1361020,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1555452,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1749884,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1944316,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2138748,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2333180,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 22,
+   "tokens": {
+    "ptv3": 148445,
+    "atom10": 1709,
+    "atom20": 786,
+    "atom50": 349,
+    "volt": 8725,
+    "fps": 1709
+   },
+   "wall_floor_share": {
+    "atom10": 0.443,
+    "atom20": 0.405,
+    "atom50": 0.357,
+    "volt": 0.667,
+    "fps": 0.674,
+    "ptv3": 0.666
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "scene0084_00",
+   "type": "Bathroom",
+   "points": 66740,
+   "extent": [
+    7.356,
+    2.819,
+    2.41
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 400440,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 600660,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 800880,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 867620,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 934360,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1067840,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1201320,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1334800,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 1468280,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 1601760,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 12,
+   "tokens": {
+    "ptv3": 85197,
+    "atom10": 943,
+    "atom20": 467,
+    "atom50": 208,
+    "volt": 4914,
+    "fps": 943
+   },
+   "wall_floor_share": {
+    "atom10": 0.616,
+    "atom20": 0.594,
+    "atom50": 0.523,
+    "volt": 0.809,
+    "fps": 0.813,
+    "ptv3": 0.806
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "scene0046_00",
+   "type": "Apartment",
+   "points": 98144,
+   "extent": [
+    5.628,
+    5.635,
+    2.438
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 588864,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 883296,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1177728,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1275872,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1374016,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1570304,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1766592,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1962880,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2159168,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2355456,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 15,
+   "tokens": {
+    "ptv3": 130266,
+    "atom10": 1764,
+    "atom20": 763,
+    "atom50": 364,
+    "volt": 8366,
+    "fps": 1764
+   },
+   "wall_floor_share": {
+    "atom10": 0.342,
+    "atom20": 0.328,
+    "atom50": 0.297,
+    "volt": 0.556,
+    "fps": 0.555,
+    "ptv3": 0.523
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "9071e139d9",
+   "dataset": "scannetpp",
+   "dataset_name": "ScanNet++",
+   "labeled": true,
+   "type": "Lounge",
+   "points": 94340,
+   "extent": [
+    10.025,
+    4.957,
+    2.409
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 566040,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 849060,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1132080,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1226420,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1320760,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1509440,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1698120,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1886800,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2075480,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2264160,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 122,
+   "tokens": {
+    "ptv3": 481022,
+    "atom10": 5306,
+    "atom20": 2635,
+    "atom50": 1318,
+    "volt": 19848,
+    "fps": 5306
+   },
+   "wall_floor_share": {
+    "atom10": 0.159,
+    "atom20": 0.139,
+    "atom50": 0.1,
+    "volt": 0.361,
+    "fps": 0.378,
+    "ptv3": 0.369
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "5942004064",
+   "dataset": "scannetpp",
+   "dataset_name": "ScanNet++",
+   "labeled": true,
+   "type": "Living room",
+   "points": 91804,
+   "extent": [
+    8.629,
+    4.436,
+    2.585
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 550824,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 826236,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1101648,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1193452,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1285256,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1468864,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1652472,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1836080,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2019688,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2203296,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 71,
+   "tokens": {
+    "ptv3": 407358,
+    "atom10": 4842,
+    "atom20": 2328,
+    "atom50": 1120,
+    "volt": 17559,
+    "fps": 4842
+   },
+   "wall_floor_share": {
+    "atom10": 0.305,
+    "atom20": 0.308,
+    "atom50": 0.251,
+    "volt": 0.506,
+    "fps": 0.517,
+    "ptv3": 0.477
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "Area_5_office_24",
+   "dataset": "s3dis",
+   "dataset_name": "S3DIS",
+   "labeled": true,
+   "type": "Office",
+   "points": 98735,
+   "extent": [
+    6.142,
+    6.433,
+    2.429
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 592412,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 888620,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1184828,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1283564,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1382300,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1579772,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1777244,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1974716,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2172188,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2369660,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 84,
+   "tokens": {
+    "ptv3": 410911,
+    "atom10": 4875,
+    "atom20": 2684,
+    "atom50": 1354,
+    "volt": 18864,
+    "fps": 4875
+   },
+   "wall_floor_share": {
+    "atom10": 0.14,
+    "atom20": 0.131,
+    "atom50": 0.124,
+    "volt": 0.217,
+    "fps": 0.239,
+    "ptv3": 0.228
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "Area_5_conferenceRoom_2",
+   "dataset": "s3dis",
+   "dataset_name": "S3DIS",
+   "labeled": true,
+   "type": "Conference Room",
+   "points": 94199,
+   "extent": [
+    9.539,
+    5.258,
+    2.42
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 565196,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 847796,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1130396,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1224596,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1318796,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1507196,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1695596,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 1883996,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2072396,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2260796,
+     "dtype": "uint16"
+    }
+   },
+   "objects": 44,
+   "tokens": {
+    "ptv3": 490133,
+    "atom10": 4987,
+    "atom20": 2790,
+    "atom50": 1411,
+    "volt": 21850,
+    "fps": 4987
+   },
+   "wall_floor_share": {
+    "atom10": 0.298,
+    "atom20": 0.241,
+    "atom50": 0.207,
+    "volt": 0.515,
+    "fps": 0.549,
+    "ptv3": 0.553
+   },
+   "walkthrough": null
+  },
+  {
+   "id": "48458735",
+   "dataset": "arkitscenes",
+   "dataset_name": "ARKitScenes",
+   "labeled": false,
+   "type": "Living room",
+   "points": 109460,
+   "extent": [
+    6.601,
+    6.138,
+    2.533
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 656760,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 985140,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1313520,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1422980,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1532440,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1751360,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1970280,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 2189200,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2408120,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2627040,
+     "dtype": "uint16"
+    }
+   },
+   "objects": null,
+   "tokens": {
+    "ptv3": 493964,
+    "atom10": 7475,
+    "atom20": 2958,
+    "atom50": 1526,
+    "volt": 19114,
+    "fps": 7475
+   },
+   "wall_floor_share": null,
+   "walkthrough": null
+  },
+  {
+   "id": "48018361",
+   "dataset": "arkitscenes",
+   "dataset_name": "ARKitScenes",
+   "labeled": false,
+   "type": "Bedroom",
+   "points": 102556,
+   "extent": [
+    4.522,
+    7.659,
+    2.447
+   ],
+   "layout": {
+    "position": {
+     "offset": 0,
+     "dtype": "uint16"
+    },
+    "color": {
+     "offset": 615336,
+     "dtype": "uint8"
+    },
+    "normal": {
+     "offset": 923004,
+     "dtype": "int8"
+    },
+    "label": {
+     "offset": 1230672,
+     "dtype": "uint8"
+    },
+    "boundary": {
+     "offset": 1333228,
+     "dtype": "uint8"
+    },
+    "instance": {
+     "offset": 1435784,
+     "dtype": "uint16"
+    },
+    "volt": {
+     "offset": 1640896,
+     "dtype": "uint16"
+    },
+    "fps": {
+     "offset": 1846008,
+     "dtype": "uint16"
+    },
+    "atom10": {
+     "offset": 2051120,
+     "dtype": "uint16"
+    },
+    "atom20": {
+     "offset": 2256232,
+     "dtype": "uint16"
+    },
+    "atom50": {
+     "offset": 2461344,
+     "dtype": "uint16"
+    }
+   },
+   "objects": null,
+   "tokens": {
+    "ptv3": 369401,
+    "atom10": 5699,
+    "atom20": 2400,
+    "atom50": 1200,
+    "volt": 14764,
+    "fps": 5699
+   },
+   "wall_floor_share": null,
+   "walkthrough": null
+  }
+ ]
+}
