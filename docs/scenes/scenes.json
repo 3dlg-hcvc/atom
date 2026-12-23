@@ -54,6 +54,10 @@
     "atom50": {
      "offset": 2569436,
      "dtype": "uint16"
+    },
+    "fps_mpl": {
+     "offset": 2783556,
+     "dtype": "uint16"
     }
    },
    "objects": 26,
@@ -63,7 +67,8 @@
     "atom20": 1098,
     "atom50": 533,
     "volt": 10242,
-    "fps": 2374
+    "fps": 2374,
+    "fps_mpl": 65920
    },
    "wall_floor_share": {
     "atom10": 0.25,
@@ -71,7 +76,8 @@
     "atom50": 0.177,
     "volt": 0.518,
     "fps": 0.525,
-    "ptv3": 0.504
+    "ptv3": 0.504,
+    "fps_mpl": 0.572
    },
    "walkthrough": {
     "layout": {

@@ -97,9 +97,10 @@ a{color:var(--vio)}
 .big span{color:var(--mute);font-size:14.5px}
 .sub2{font-size:14px;color:var(--mute);margin:6px 0 0}
 .sub2 b{color:var(--ink);font-variant-numeric:tabular-nums}
+.avg{margin:0 0 10px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink)}
 .mgrp h4{margin:0 0 5px;font:600 13px Inter,sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .mgrp h4 i{font-style:normal;font-weight:500}
-.mrow{display:grid;grid-template-columns:78px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12.5px;line-height:1.15;color:var(--mute);padding:2px 0;transition:color .3s}
+.mrow{display:grid;grid-template-columns:86px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12.5px;line-height:1.15;color:var(--mute);padding:2px 0;transition:color .3s}
 .mrow .bar{height:9px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .mrow .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#cfc8da;transition:width .7s cubic-bezier(.2,.7,.2,1),background .3s}
 .mrow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -326,7 +327,8 @@ footer{color:var(--mute);font-size:14px;text-align:center}
         <div class="view" id="tview"><canvas aria-label="3D view of a real ScanNet scene, coloured by the tokens of the selected method. Drag to rotate."></canvas><div class="load">Loading scene…</div><div class="vtag l" id="ttag"></div><div class="vhint">Drag to rotate</div></div>
         <div class="ctrl">
           <div class="seg" id="tmethods" role="group" aria-label="Tokenizer">
-            <button class="chip" data-m="ptv3" aria-pressed="false">FPS+kNN<small>PTv3 · Sonata</small></button>
+            <button class="chip" data-m="fps" aria-pressed="false">FPS+kNN<small>PointNeXt · MPL-MAE</small></button>
+            <button class="chip" data-m="ser" aria-pressed="false">Serialization<small>PTv3</small></button>
             <button class="chip" data-m="volt" aria-pressed="false">Voxels<small>Volt</small></button>
             <button class="chip me" data-m="atom" aria-pressed="false">ATOM<small>ours</small></button>
           </div>
@@ -335,14 +337,17 @@ footer{color:var(--mute);font-size:14px;text-align:center}
           </div>
         </div>
         <p class="cap" id="tcap"></p>
+        <p class="note">More comparisons can be found in the <a href="https://arxiv.org/abs/2612.29421" target="_blank" rel="noopener">paper</a>.</p>
       </div>
       <aside class="score" aria-live="polite">
         <div>
           <div class="big" id="tbig"><b id="tcount">–</b><span>tokens in this scene</span></div>
           <p class="sub2" id="twf"></p>
         </div>
-        <div id="tbars"></div>
-        <p class="note">Segmentation performance on ScanNet20</p>
+        <div>
+          <p class="avg">Averaged across ScanNet scenes:</p>
+          <div id="tbars"></div>
+        </div>
       </aside>
     </div>
   </div>
@@ -583,6 +588,7 @@ const loadScene=id=>cache[id]||(cache[id]=metaP.then(async m=>{
  for(let i=0;i<n;i++){pos[3*i]=mm[3*i]/1000-ex[0]/2;pos[3*i+1]=mm[3*i+1]/1000-ex[1]/2;pos[3*i+2]=mm[3*i+2]/1000}
  const s={meta:e,n,pos,mm,nrm:view(buf,L,'normal',n,3),color:view(buf,L,'color',n,3),label:view(buf,L,'label',n),boundary:view(buf,L,'boundary',n),instance:view(buf,L,'instance',n),tok:{}};
  ['volt','fps','atom10','atom20','atom50'].forEach(f=>s.tok[f]=view(buf,L,f,n));
+ if(L.fps_mpl)s.tok.fps_mpl=view(buf,L,'fps_mpl',n); // MPL-MAE's own groups (teaser scene only)
  return s}));
 const loadWalk=id=>cache[id+':m']||(cache[id+':m']=Promise.all([loadScene(id),metaP]).then(async([s])=>{
  const w=s.meta.walkthrough,buf=await gunzip(SCENES_URL+id+'.method.bin.gz'),n=s.n,L=w.layout,o={counts:w.merge_counts,merge:[]};
@@ -733,19 +739,20 @@ const VL=[['ScanRefer','26.7',.25,43.2,26.7,null,null],['ScanQA','27.0',.26,null
  ['ATOM + LLaVA-1.5','583 (+16.4k)',1.6,51.6,40.7,93.0,54.8,1],['ATOM + Qwen2.5-VL','570 (+16.3k)',1.6,62.2,50.1,88.6,55.1,1]];
 
 /* =====================================================================
-   Teaser: one real scene, three tokenizers, paper numbers beside it
+   Teaser: one real scene, four tokenizers, paper numbers beside it
    ===================================================================== */
 const TEASER_SCENE='scene0011_00';
 const TM={ // method -> rows of the bar chart it lights up, and the caption
- ptv3:{rows:['PTv3','Sonata','Utonia'],tag:'FPS+kNN · point clustering',cap:'<b>FPS+kNN (PTv3, Sonata, Utonia, Point-MAE).</b> Token centers are determined by farthest point sampling, and points are assigned by nearest neighbors. Although spatially distributed, it does not assign tokens based on semantic variability.'},
- volt:{rows:['Volt-B'],tag:'Voxels · 10 cm blocks (Volt)',cap:'<b>Voxels (Swin3D, LEO-VL, Volt).</b> Fixed blocks partition the room by geometry alone. The floor and walls get as many tokens per square metre as the table and chairs, and tokens span across object boundaries.'},
+ fps:{rows:['PointNeXt-XL','MPL-MAE'],tag:'FPS+kNN · MPL-MAE groups',cap:'<b>FPS+kNN (PointNeXt, MPL-MAE).</b> Token centers are determined by farthest point sampling, and points are assigned by nearest neighbors. Although spatially distributed, it does not assign tokens based on semantic variability. Shown with the groups of MPL-MAE: 32 neighbors around each center, in overlapping 1 m windows.'},
+ ser:{rows:['PTv3'],tag:'Serialization · 2 cm grid points',cap:'<b>Serialization (PTv3).</b> Points on a 2 cm grid are ordered along space-filling curves and split into fixed-length windows for attention. Every occupied grid cell is a token, so the number of tokens grows with the surface area of the scene rather than its semantic content.'},
+ volt:{rows:['Volt-B'],tag:'Voxels · 10 cm blocks',cap:'<b>Voxels (Volt).</b> Fixed blocks partition the room by geometry alone. The floor and walls get as many tokens per square metre as the table and chairs, and tokens span across object boundaries.'},
  atom:{rows:['ATOM'],tag:'ATOM · adaptive tokens',cap:'<b>ATOM.</b> Tokens follow the semantic content. Fewer tokens are allocated to large, semantically uniform objects such as floors and walls, whereas more tokens are allocated to semantically variable regions such as chairs or edges of objects. On average it needs 5.5× fewer tokens than Volt\u2019s voxels, with competitive performance on segmentation.'}};
-const TROWS=[['PTv3',816,10.07,140000,77.5],['Sonata',1172,10.59,140000,79.4],['Utonia',1377,8.03,140000,81.1],['Volt-B',4483,9.28,8700,80.5]];
+const TROWS=[['PointNeXt-XL',796,3.77,140000,71.5],['MPL-MAE',10179,3.07,42000,66.1],['PTv3',816,10.07,140000,77.5],['Volt-B',4483,9.28,8700,80.5]];
 const ATOMS={10:[793,1.71,1578,77.4],20:[556,1.43,728,76.8],50:[467,1.40,336,74.9]};
-let tMethod='ptv3',tBudget='10',tAuto=true,tScene=null;
+let tMethod='fps',tBudget='10',tAuto=true,tScene=null;
 const tv=new PointView($('tview'),{yaw:-2.2,pitch:.72,spin:.06});
 const METRICS=[['Tokens per scene ↓','',3,v=>Math.log10(v/100)/Math.log10(2e5/100),fmt],
- ['GFLOPs ↓','',1,v=>v/4600,v=>v.toLocaleString('en')],['Peak memory (GiB) ↓','',2,v=>v/11,v=>v.toFixed(2)],
+ ['GFLOPs ↓','',1,v=>v/10500,v=>v.toLocaleString('en')],['Peak memory (GiB) ↓','',2,v=>v/11,v=>v.toFixed(2)],
  ['ScanNet20 mIoU ↑','',4,v=>v/100,v=>v.toFixed(1)]];
 function drawBars(){
  const rows=[...TROWS,['ATOM',...ATOMS[tBudget]]].map(r=>r[0]==='ATOM'?['ATOM',r[1],r[2],r[3],r[4]]:r);
@@ -759,7 +766,7 @@ function setTeaser(m,user){
  document.querySelectorAll('#tmethods .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  $('tbudget').hidden=m!=='atom';
  document.querySelectorAll('#tbudget .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===tBudget));
- const key=m==='atom'?'atom'+tBudget:m==='ptv3'?'fps':m;
+ const key=m==='atom'?'atom'+tBudget:m==='ser'?'ptv3':m==='fps'?'fps_mpl':m; // serialization: each occupied 2 cm cell is a token; FPS+kNN: MPL-MAE's groups
  $('ttag').textContent=TM[m].tag+(m==='atom'?' (m='+tBudget+')':'');$('ttag').classList.toggle('me',m==='atom');
  $('tcap').innerHTML=TM[m].cap;$('tbig').classList.toggle('me',m==='atom');drawBars();
  if(!tScene)return;
@@ -768,16 +775,16 @@ function setTeaser(m,user){
  tv.show(paint(tScene,key))}
 document.querySelectorAll('#tmethods .chip').forEach(b=>b.addEventListener('click',()=>setTeaser(b.dataset.m,true)));
 document.querySelectorAll('#tbudget .chip').forEach(b=>b.addEventListener('click',()=>{tBudget=b.dataset.b;setTeaser('atom',true)}));
-drawBars();setTeaser('ptv3');
+drawBars();setTeaser('fps');
 loadScene(TEASER_SCENE).then(s=>{tScene=s;tv.setScene(s);setTeaser(tMethod)}).catch(e=>tv.fail(e.message));
-if(!RM){const order=['ptv3','volt','atom'];let last=performance.now(),vis=false;onVisible($('tview'),v=>vis=v,.3);
- setInterval(()=>{if(!tAuto||!vis||!tScene)return;if(performance.now()-last<5200)return;last=performance.now();setTeaser(order[(order.indexOf(tMethod)+1)%3])},400)}
+if(!RM){const order=['fps','ser','volt','atom'];let last=performance.now(),vis=false;onVisible($('tview'),v=>vis=v,.3);
+ setInterval(()=>{if(!tAuto||!vis||!tScene)return;if(performance.now()-last<5200)return;last=performance.now();setTeaser(order[(order.indexOf(tMethod)+1)%order.length])},400)}
 
 /* =====================================================================
    Gallery: split view of two tokenizations of the same scene
    ===================================================================== */
 const GM=[['rgb','RGB scan'],['label','GT semantics'],['instance','GT objects'],['ptv3','2 cm voxels'],['volt','Voxels'],['fps','FPS + kNN'],['atom10','ATOM m=10'],['atom20','ATOM m=20'],['atom50','ATOM m=50']];
-const GNAME={rgb:'RGB scan',label:'Ground-truth semantics',instance:'Ground-truth objects',ptv3:'2 cm voxels (PTv3 input grid)',volt:'Voxels (Volt, 10 cm)',fps:'FPS + kNN (Point-MAE)',atom10:'ATOM (m=10)',atom20:'ATOM (m=20)',atom50:'ATOM (m=50)'};
+const GNAME={rgb:'RGB scan',label:'Ground-truth semantics',instance:'Ground-truth objects',ptv3:'2 cm voxels (PTv3 input grid)',volt:'Voxels (Volt, 10 cm)',fps:'FPS + kNN',atom10:'ATOM (m=10)',atom20:'ATOM (m=20)',atom50:'ATOM (m=50)'};
 let gL='volt',gR='atom10',gScene=null,gId=null;
 const gv=new PointView($('gview'),{yaw:-2.2,pitch:.8,spin:0,split:true});
 const GT=['label','instance'];
@@ -861,8 +868,8 @@ const K_STAGES=[
   facts:['Raw prediction errors are noisy due to texture, sensor noise, and lighting.','ATOM instead measures how much the <i>predicted</i> colour and normal of a point differ from those of its neighbouring points. Within a semantically coherent region, the context is shared and predictions agree, whereas at a semantic boundary, they differ.'],
   steps:[{l:'Predictive change',c:(s,w)=>mk(s,i=>surpriseRGB(w.change[i],RANK_POWER)),st:()=>'Predictive change, as a <b>rank</b> within the scene.',legend:'predictive change'}]},
  {ic:'normal',t:'Normal variation',d:'Geometric cue from the scan',col:3,row:'bot',ph:'Tokenizer · step 2b',h:'Normal variation',
-  facts:['In addition to predictive change, we incorporate a geometric signal directly from the data through the average angle between a point\'s normal and its neighbours\' normals. It is large at creases and corners, where one surface meets another.','Normal variation helps improve token purity and the precision of tokens along object boundaries, though geometry on its own is insufficient to make a good adaptive tokenizer.'],},
-  // steps:[{l:'Normal variation',c:(s,w)=>mk(s,i=>surpriseRGB(w.nvar[i],RANK_POWER)),st:()=>'Normal variation, as a <b>rank</b> within the scene.',legend:'normal variation'}]
+  facts:['In addition to predictive change, we incorporate a geometric signal directly from the data through the average angle between a point\'s normal and its neighbours\' normals. It is large at creases and corners, where one surface meets another.','Normal variation helps improve token purity and the precision of tokens along object boundaries, though geometry on its own is insufficient to make a good adaptive tokenizer.'],
+  steps:[{l:'Normal variation',c:(s,w)=>mk(s,i=>surpriseRGB(w.nvar[i],RANK_POWER)),st:()=>'Normal variation, as a <b>rank</b> within the scene.',legend:'normal variation'}]},
  {ic:'score',t:'Surprise score',d:'Combined cues',col:4,ph:'Tokenizer · step 3',h:'The surprise score',
   facts:['The two cues are normalized to a common scale and combined into one surprise score per point, between 0 and 1.','Surprise is high where content changes: object boundaries light up, flat surfaces stay quiet.'],
   steps:[{l:'Surprise score',c:(s,w)=>mk(s,i=>surpriseRGB(w.surprise[i])),st:()=>'Surprise: <b>predictive change</b> plus normal variation.',legend:'surprise'}]},
@@ -988,7 +995,7 @@ function makeWalk(P,stages){
   if(iv){ibox.hidden=!st.inset;if(st.inset){iv.show(st.inset(sc,w,f),false);$(P+'ilab').textContent=st.ilab(w,f)}}}
  function show(k){step=k;const s=stages[cur],st=s.steps[k];once=paused&&!!st.frames;
   $(P+'sub').querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
-  $(P+'tag').textContent=st.tag||`${s.t} · ${st.l}`;
+  $(P+'tag').textContent=st.tag||(s.t===st.l?s.t:`${s.t} · ${st.l}`);
   $(P+'task').querySelectorAll('.tpane').forEach(e=>e.classList.toggle('on',+e.dataset.k===k));
   if($(P+'chat'))$(P+'chat').innerHTML=st.chat?st.chat():'';
   $(P+'leg').innerHTML=st.legend?`<div class="legendbar"><span>low</span><i style="background:${SURPRISE_CSS}"></i><span>high ${st.legend}</span></div>`:'';
